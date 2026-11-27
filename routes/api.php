@@ -104,6 +104,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/{correspondence}', [CorrespondenceController::class, 'destroy']);
         Route::post('/{correspondence}/send', [CorrespondenceController::class, 'send']);
         Route::post('/{correspondence}/attachments', [CorrespondenceController::class, 'attach']);
+        Route::delete('/{correspondence}/attachments/{attachment}', [CorrespondenceController::class, 'destroyAttachment']);
         Route::post('/{correspondence}/recipients', [CorrespondenceController::class, 'addRecipients']);
 
         Route::post('/assignments/{assignment}/children', [CorrespondenceAssignmentController::class, 'store']);

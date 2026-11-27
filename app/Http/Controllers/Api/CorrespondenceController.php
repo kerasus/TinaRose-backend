@@ -7,8 +7,8 @@ use App\Http\Requests\Correspondence\AddRecipientsRequest;
 use App\Http\Requests\Correspondence\StoreAttachmentRequest;
 use App\Http\Requests\Correspondence\StoreCorrespondenceRequest;
 use App\Http\Resources\Correspondence\CorrespondenceResource;
-use App\Models\Color;
 use App\Models\Correspondence;
+use App\Models\CorrespondenceAttachment;
 use App\Services\Correspondence\AttachmentService;
 use App\Services\Correspondence\CorrespondenceService;
 use App\Traits\Filter;
@@ -125,6 +125,17 @@ class CorrespondenceController extends Controller
         $attachment = $this->attachmentService->store($correspondence, $request->file('file'), $request->user());
 
         return response()->json($attachment, 201);
+    }
+
+    public function destroyAttachment(Request $request, Correspondence $correspondence, CorrespondenceAttachment $attachment): JsonResponse
+    {
+        $this->authorize('attach', $correspondence);
+
+        abort_unless((int) $attachment->correspondence_id === (int) $correspondence->id, 404);
+
+        $this->attachmentService->delete($attachment, $request->user());
+
+        return response()->json(['message' => 'پیوست با موفقیت حذف شد.']);
     }
 
     public function addRecipients(AddRecipientsRequest $request, Correspondence $correspondence): JsonResponse
