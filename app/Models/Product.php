@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\Normalizable;
 
 class Product extends Model
 {
+    use Normalizable;
+
     protected $fillable = [
         'name',
         'code',
@@ -13,6 +16,11 @@ class Product extends Model
         'unit_small',
         'conversion_rate',
         'current_stock'
+    ];
+
+    protected $normalizable = [
+        'name',
+        'code'
     ];
 
 //    // Polymorphic Inventory

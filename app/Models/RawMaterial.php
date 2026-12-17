@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\Normalizable;
 
 class RawMaterial extends Model
 {
+    use Normalizable;
+
     protected $fillable = [
         'name',
         'code',
@@ -13,6 +16,8 @@ class RawMaterial extends Model
         'unit_small',
         'conversion_rate'
     ];
+
+    protected $normalizable = ['name', 'code'];
 
     // Polymorphic Inventory
     public function inventory()
