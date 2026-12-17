@@ -30,8 +30,8 @@ class ProductionObserver
         $user = $production->user;
         $userRoles = $user->getRoleNames();
 
-        if ($userRoles->contains(UserRoleType::FabricCutter->value)) {
-            $this->handleFabricCutterTransfer($production);
+        if ($userRoles->contains(UserRoleType::PetalPressOperator->value)) {
+            $this->handlePetalPressOperatorTransfer($production);
         } elseif ($userRoles->contains(UserRoleType::ColoringWorker->value)) {
             $this->handleColoringWorkerTransfer($production);
         } elseif ($userRoles->contains(UserRoleType::MoldingWorker->value)) {
@@ -39,10 +39,10 @@ class ProductionObserver
         }
     }
 
-    private function handleFabricCutterTransfer(Production $production)
+    private function handlePetalPressOperatorTransfer(Production $production)
     {
         $fromInventory = $this->getOrCreateInventoryByType(InventoryType::CentralWarehouse->value);
-        $toInventory = $this->getOrCreateInventoryByType(InventoryType::FabricCutter->value);
+        $toInventory = $this->getOrCreateInventoryByType(InventoryType::PetalPressOperator->value);
 
         // گرفتن نیازمندی‌های زیرمحصول
         $productPart = $production->productPart;
@@ -68,7 +68,7 @@ class ProductionObserver
             'to_inventory_id' => $toInventory->id,
             'transfer_date' => $production->production_date,
             'status' => TransferStatusType::Approved,
-            'description' => "حواله خودکار: تولید برشکاری توسط {$production->user->firstname} {$production->user->lastname}",
+            'description' => "حواله خودکار: تولید پرس گلبرگ توسط {$production->user->firstname} {$production->user->lastname}",
         ]);
 
         foreach ($transferItems as $item) {
@@ -81,7 +81,7 @@ class ProductionObserver
 
     private function handleColoringWorkerTransfer(Production $production)
     {
-        $fromInventory = $this->getOrCreateInventoryByType(InventoryType::FabricCutter->value);
+        $fromInventory = $this->getOrCreateInventoryByType(InventoryType::PetalPressOperator->value);
         $toInventory = $this->getOrCreateInventoryByType(InventoryType::ColoringWorker->value);
 
         $transferItem = [
@@ -138,7 +138,8 @@ class ProductionObserver
     private function getOrCreateInventoryByType(string $type)
     {
         $name = match($type) {
-            'fabric_cutter' => 'انبار برشکاری',
+            'petal_press_operator' => 'انبار پرس گلبرگ',
+            'fabric_cutter' => 'انبار برش پارچه از طاقه',
             'coloring_worker' => 'انبار رنگکاری',
             'molding_worker' => 'انبار اتوکاری',
             'central_warehouse' => 'انبار مرکزی',

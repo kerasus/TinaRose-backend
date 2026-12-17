@@ -18,6 +18,7 @@ class RoleSeeder extends Seeder
         Role::create(['name' => 'WarehouseKeeper']);
         Role::create(['name' => 'MiddleWorker']);
         Role::create(['name' => 'Assembler']);
+        Role::create(['name' => 'PetalPressOperator']);
         Role::create(['name' => 'FabricCutter']);
         Role::create(['name' => 'ColoringWorker']);
         Role::create(['name' => 'MoldingWorker']);

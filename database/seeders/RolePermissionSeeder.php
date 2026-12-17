@@ -28,6 +28,13 @@ class RolePermissionSeeder extends Seeder
             'view-productions',
             'view-productParts'
         ]);
+        $owner = Role::findByName('PetalPressOperator');
+        $owner->givePermissionTo([
+            'view-colors',
+            'view-fabrics',
+            'view-productions',
+            'view-productParts'
+        ]);
         $owner = Role::findByName('FabricCutter');
         $owner->givePermissionTo([
             'view-colors',

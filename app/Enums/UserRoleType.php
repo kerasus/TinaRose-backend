@@ -11,6 +11,7 @@ enum UserRoleType: string
     case WarehouseKeeper = 'WarehouseKeeper';
     case MiddleWorker = 'MiddleWorker';
     case Assembler = 'Assembler';
+    case PetalPressOperator = 'PetalPressOperator';
     case FabricCutter = 'FabricCutter';
     case ColoringWorker = 'ColoringWorker';
     case MoldingWorker = 'MoldingWorker';
@@ -28,7 +29,8 @@ enum UserRoleType: string
             self::Assembler => 'مونتاژ کار',
             self::MoldingWorker => 'اتو کار',
             self::ColoringWorker => 'رنگ کار',
-            self::FabricCutter => 'برش کار',
+            self::PetalPressOperator => 'اپراتور پرس گلبرگ',
+            self::FabricCutter => 'برش پارچه از طاقه',
             self::Accountant => 'حسابدار',
             self::Manager => 'مدیر',
             self::SalesManager => 'مدیر فروش',

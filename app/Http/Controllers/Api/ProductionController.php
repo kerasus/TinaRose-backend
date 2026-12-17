@@ -20,17 +20,31 @@ use App\Exports\UserProductionSummaryExport;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 use App\Services\Production\ProductionApproveService;
+use App\Services\Production\ProductionRequirementService;
 
 class ProductionController extends Controller
 {
     use Filter, CommonCRUD;
 
     private ProductionApproveService $productionApproveService;
+    private ProductionRequirementService $productionRequirementService;
 
     public function __construct(
         ProductionApproveService $productionApproveService,
+        ProductionRequirementService $productionRequirementService,
     ) {
         $this->productionApproveService = $productionApproveService;
+        $this->productionRequirementService = $productionRequirementService;
+    }
+
+    /**
+     * نیازمندی‌های گزارش تولید با مقادیر پیش‌فرض و مصرف واقعی ثبت‌شده
+     */
+    public function requirements(Production $production): JsonResponse
+    {
+        return response()->json([
+            'requirements' => $this->productionRequirementService->resolveRequirements($production)
+        ]);
     }
 
     /**
@@ -113,13 +127,13 @@ class ProductionController extends Controller
         $user = $request->user();
 
         $workerRoles = [
-            UserRoleType::FabricCutter->value,
+            UserRoleType::PetalPressOperator->value,
             UserRoleType::ColoringWorker->value,
             UserRoleType::MoldingWorker->value
         ];
 
         $roleToType = [
-            UserRoleType::FabricCutter->value   => ProductionType::Cutting,
+            UserRoleType::PetalPressOperator->value   => ProductionType::Cutting,
             UserRoleType::ColoringWorker->value => ProductionType::Coloring,
             UserRoleType::MoldingWorker->value  => ProductionType::Molding,
             UserRoleType::Assembler->value      => ProductionType::Assembling,
@@ -174,7 +188,7 @@ class ProductionController extends Controller
 
         $validated = Validator::make($request->all(), $baseRules)->validate();
 
-        if ($selectedRole === UserRoleType::FabricCutter->value) {
+        if ($selectedRole === UserRoleType::PetalPressOperator->value) {
             $request->validate([
                 'fabric_id' => 'required|exists:fabrics,id'
             ]);
@@ -330,8 +344,12 @@ class ProductionController extends Controller
         }
 
         try {
-            DB::transaction(function () use ($production, $approver) {
-                $this->productionApproveService->approve($production, $approver);
+            DB::transaction(function () use ($production, $approver, $request) {
+                $this->productionApproveService->approve(
+                    $production,
+                    $approver,
+                    $request->input('requirements', [])
+                );
             });
 
             return response()->json([

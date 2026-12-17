@@ -113,7 +113,8 @@ class TransferInventoryResolver
     private function getInventoryNameByType(string $type): string
     {
         $names = [
-            'fabric_cutter' => 'انبار برشکاری',
+            'petal_press_operator' => 'انبار پرس گلبرگ',
+            'fabric_cutter' => 'انبار برش پارچه از طاقه',
             'coloring_worker' => 'انبار رنگکاری',
             'molding_worker' => 'انبار اتوکاری',
             'assembler' => 'انبار مونتاژ کاری',

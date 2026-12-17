@@ -88,7 +88,8 @@ class InventoryController extends Controller
         $alreadyExist = [];
 
         $types = [
-            'fabric_cutter' => 'دسته برش کاری',
+            'petal_press_operator' => 'دسته پرس گلبرگ',
+            'fabric_cutter' => 'دسته برش پارچه از طاقه',
             'coloring_worker' => 'دسته رنگکاری',
             'molding_worker' => 'دسته اتو کاری',
 //            'assembler' => 'دسته مونتاژ کاری',

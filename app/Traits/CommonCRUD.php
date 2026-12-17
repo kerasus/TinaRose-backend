@@ -266,7 +266,7 @@ trait CommonCRUD
     {
         $createdModel = $modelClass::create($request->all());
 
-        return $this->show($request, $createdModel->id);
+        return $this->show($createdModel->id);
     }
 
     /**
@@ -279,7 +279,7 @@ trait CommonCRUD
         $model->fill($request->all());
 
         if ($model->save()) {
-            return $this->show($request, $model->id);
+            return $this->show($model->id);
         } else {
             return $this->jsonResponseServerError([
                 'errors' => [

@@ -23,6 +23,7 @@ class TransferCreationService
     public function createByUser(array $data): Transfer
     {
         $validTypes = [
+            'petal_press_operator',
             'fabric_cutter',
             'coloring_worker',
             'molding_worker',

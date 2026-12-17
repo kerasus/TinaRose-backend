@@ -76,6 +76,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('productions/summary-export', [ProductionController::class, 'summaryExport']);
     Route::get('productions/user-summary-export', [ProductionController::class, 'userSummaryExport']);
     Route::post('productions/{production}/approve', [ProductionController::class, 'approve']);
+    Route::get('productions/{production}/requirements', [ProductionController::class, 'requirements']);
 
     Route::post('database/backup', [DatabaseBackupController::class, 'backupDatabase']);
 

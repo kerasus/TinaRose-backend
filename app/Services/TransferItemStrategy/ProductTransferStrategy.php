@@ -113,26 +113,32 @@ class ProductTransferStrategy implements TransferStrategyInterface
         }
 
         if (!$product) {
+            $inventoryName = $inventory?->name ?? 'نامشخص';
+
             return [
                 'errors' => [
-                    'validate_outgoing' => 'محصول مورد نظر در انبار مبدأ وجود ندارد.'
+                    'validate_outgoing' => "محصول با شناسه {$itemId} در انبار {$inventoryName} یافت نشد."
                 ]
             ];
         }
 
         if (!$isAssemblerInventory) {
             if (!$inventoryItem) {
+                $inventoryName = $inventory?->name ?? 'نامشخص';
+
                 return [
                     'errors' => [
-                        'validate_outgoing' => 'آیتم مورد نظر در انبار مبدأ وجود ندارد.'
+                        'validate_outgoing' => "آیتم «{$product->name}» (شناسه: {$itemId}) در انبار {$inventoryName} یافت نشد."
                     ]
                 ];
             }
 
             if ($availableQuantity < $itemQuantity) {
+                $inventoryName = $inventory?->name ?? 'نامشخص';
+
                 return [
                     'errors' => [
-                        'validate_outgoing' => "موجودی کافی نیست برای «{$product->name}». <br> درخواست: {$itemQuantity}, موجود: {$availableQuantity}"
+                        'validate_outgoing' => "موجودی کافی نیست برای «{$product->name}» در انبار {$inventoryName}. <br> درخواست: {$itemQuantity}, موجود: {$availableQuantity}"
                     ]
                 ];
             }

@@ -31,8 +31,8 @@ return new class extends Migration
             // Foreign Keys
             $table->foreign('from_user_id')->references('id')->on('users')->onDelete('set null');
             $table->foreign('to_user_id')->references('id')->on('users')->onDelete('set null');
-            $table->foreign('from_inventory_id')->references('id')->on('user_inventories')->onDelete('set null');
-            $table->foreign('to_inventory_id')->references('id')->on('user_inventories')->onDelete('set null');
+            $table->foreign('from_inventory_id')->references('id')->on('inventories')->onDelete('set null');
+            $table->foreign('to_inventory_id')->references('id')->on('inventories')->onDelete('set null');
             $table->foreign('creator_user_id')->references('id')->on('users')->onDelete('set null');
             $table->foreign('rejecter_id')->references('id')->on('users')->onDelete('set null');
             $table->foreign('approver_id')->references('id')->on('users')->onDelete('set null');

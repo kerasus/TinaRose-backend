@@ -4,6 +4,7 @@ namespace App\Enums;
 
 enum InventoryType: string
 {
+    case PetalPressOperator = 'petal_press_operator';
     case FabricCutter = 'fabric_cutter';
     case ColoringWorker = 'coloring_worker';
     case MoldingWorker = 'molding_worker';
@@ -16,7 +17,8 @@ enum InventoryType: string
     public function label(): string
     {
         return match ($this) {
-            self::FabricCutter => 'انبار برشکاری',
+            self::PetalPressOperator => 'انبار پرس گلبرگ',
+            self::FabricCutter => 'انبار برش پارچه از طاقه',
             self::ColoringWorker => 'انبار رنگکاری',
             self::MoldingWorker => 'انبار اتوکاری',
             self::Assembler => 'انبار مونتاژ کاری',
